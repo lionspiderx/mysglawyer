@@ -9,6 +9,7 @@ const navLinks = [
   { href: "/practice-areas", label: "Practice Areas" },
   { href: "/team", label: "Our Team" },
   { href: "/blog", label: "Insights" },
+  { href: "/time-tracker", label: "Time Tracker" },
   { href: "/contact", label: "Contact" },
 ];
 
