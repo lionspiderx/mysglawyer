@@ -5,7 +5,7 @@ import Link from "next/link";
 export const metadata = createMetadata({
   title: "Our Team",
   description:
-    "Meet the experienced lawyers at MySG Lawyer. Our team of dedicated legal professionals provides expert counsel across corporate law, family law, criminal defence, and property law.",
+    "Meet the experienced lawyers at MySG Lawyer. Our team provides expert counsel across probate, employment law, litigation, family law, criminal defence, and workplace safety & health.",
   path: "/team",
 });
 

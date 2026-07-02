@@ -2,42 +2,58 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { compileMDX } from "next-mdx-remote/rsc";
 import { getPracticeArea, getPracticeAreas } from "@/lib/content";
-import { createMetadata, breadcrumbJsonLd, faqJsonLd } from "@/lib/metadata";
+import {
+  createMetadata,
+  breadcrumbJsonLd,
+  faqJsonLd,
+  legalServiceJsonLd,
+} from "@/lib/metadata";
 import type { Metadata } from "next";
 
 const iconMap: Record<string, string> = {
-  building: "\u{1F3E2}",
+  scroll: "\u{1F4DC}",
+  briefcase: "\u{1F4BC}",
+  scale: "\u{2696}\u{FE0F}",
   heart: "\u{2764}\u{FE0F}",
   shield: "\u{1F6E1}\u{FE0F}",
-  home: "\u{1F3E0}",
+  hardhat: "\u{1F477}",
 };
+
+type Params = Promise<{ slug: string }>;
 
 export function generateStaticParams() {
   const practiceAreas = getPracticeAreas();
   return practiceAreas.map((area) => ({ slug: area.slug }));
 }
 
-export function generateMetadata({
+export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
-}): Metadata {
-  const area = getPracticeArea(params.slug);
+  params: Params;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const area = getPracticeArea(slug);
   if (!area) return {};
 
   return createMetadata({
-    title: area.title,
+    title: `${area.title} Lawyers in Singapore`,
     description: area.description,
     path: `/practice-areas/${area.slug}`,
+    keywords: [
+      `${area.title} lawyer Singapore`,
+      `${area.title} law firm Singapore`,
+      "Singapore lawyer",
+    ],
   });
 }
 
 export default async function PracticeAreaDetailPage({
   params,
 }: {
-  params: { slug: string };
+  params: Params;
 }) {
-  const area = getPracticeArea(params.slug);
+  const { slug } = await params;
+  const area = getPracticeArea(slug);
   if (!area) notFound();
 
   const { content } = await compileMDX({
@@ -58,6 +74,12 @@ export default async function PracticeAreaDetailPage({
               { name: area.title, url: `/practice-areas/${area.slug}` },
             ])
           ),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(legalServiceJsonLd(area)),
         }}
       />
       {area.faqs.length > 0 && (

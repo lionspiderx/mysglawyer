@@ -36,8 +36,9 @@ export default function TermsOfUsePage() {
           <h2>2. Description of Services</h2>
           <p>
             MySG Lawyer is a Singapore law firm providing legal services in
-            corporate law, family law, criminal defence, property law, and
-            related areas. This Website provides general information about our
+            probate &amp; estate administration, employment law, civil &amp;
+            commercial litigation, family law, criminal defence, workplace
+            safety &amp; health, and related areas. This Website provides general information about our
             firm, our practice areas, and legal topics of interest.
           </p>
           <p>

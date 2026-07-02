@@ -6,10 +6,12 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { contactFormSchema, type ContactFormData } from "@/lib/schema";
 
 const practiceAreaOptions = [
-  "Corporate Law",
+  "Probate & Estate Administration",
+  "Employment Law",
+  "Civil & Commercial Litigation",
   "Family Law",
   "Criminal Defence",
-  "Property Law",
+  "Workplace Safety & Health",
   "Other",
 ];
 

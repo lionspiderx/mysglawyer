@@ -5,7 +5,7 @@ import { getBlogPosts } from "@/lib/content";
 export const metadata = createMetadata({
   title: "Blog",
   description:
-    "Legal insights and updates from MySG Lawyer. Stay informed on Singapore law, corporate regulations, property transactions, and more.",
+    "Legal insights and updates from MySG Lawyer. Stay informed on Singapore probate, employment law, litigation, family law, criminal defence, and workplace safety & health.",
   path: "/blog",
 });
 

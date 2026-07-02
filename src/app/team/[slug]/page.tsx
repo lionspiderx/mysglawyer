@@ -2,20 +2,27 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { compileMDX } from "next-mdx-remote/rsc";
 import { getTeamMember, getTeamMembers } from "@/lib/content";
-import { createMetadata, breadcrumbJsonLd } from "@/lib/metadata";
+import {
+  createMetadata,
+  breadcrumbJsonLd,
+  attorneyJsonLd,
+} from "@/lib/metadata";
 import type { Metadata } from "next";
+
+type Params = Promise<{ slug: string }>;
 
 export function generateStaticParams() {
   const teamMembers = getTeamMembers();
   return teamMembers.map((member) => ({ slug: member.slug }));
 }
 
-export function generateMetadata({
+export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
-}): Metadata {
-  const member = getTeamMember(params.slug);
+  params: Params;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const member = getTeamMember(slug);
   if (!member) return {};
 
   return createMetadata({
@@ -28,9 +35,10 @@ export function generateMetadata({
 export default async function TeamMemberDetailPage({
   params,
 }: {
-  params: { slug: string };
+  params: Params;
 }) {
-  const member = getTeamMember(params.slug);
+  const { slug } = await params;
+  const member = getTeamMember(slug);
   if (!member) notFound();
 
   const { content } = await compileMDX({
@@ -51,6 +59,12 @@ export default async function TeamMemberDetailPage({
               { name: member.name, url: `/team/${member.slug}` },
             ])
           ),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(attorneyJsonLd(member)),
         }}
       />
 

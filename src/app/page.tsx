@@ -1,19 +1,29 @@
 import Link from "next/link";
-import { createMetadata } from "@/lib/metadata";
+import { createMetadata, faqJsonLd } from "@/lib/metadata";
+import { getBlogPosts } from "@/lib/content";
 
 export const metadata = createMetadata({
   title: "Home",
   description:
-    "Experienced Singapore law firm providing expert legal services in corporate law, family law, criminal defence, and property law. Book a consultation today.",
+    "Singapore law firm for probate & estate administration, employment law, civil & commercial litigation, family law, criminal defence, and workplace safety & health (WSH). Book a consultation today.",
   path: "/",
+  keywords: [
+    "Singapore law firm",
+    "probate lawyer Singapore",
+    "employment lawyer Singapore",
+    "litigation lawyer Singapore",
+    "family lawyer Singapore",
+    "criminal defence lawyer Singapore",
+    "WSH lawyer Singapore",
+  ],
 });
 
 const practiceAreas = [
   {
-    title: "Corporate Law",
-    slug: "corporate-law",
+    title: "Probate & Estate Administration",
+    slug: "probate",
     description:
-      "Strategic counsel for businesses — from incorporation and compliance to mergers, acquisitions, and cross-border transactions.",
+      "Grants of Probate and Letters of Administration, estate administration, and inheritance disputes — handled efficiently for executors and families.",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -25,13 +35,53 @@ const practiceAreas = [
         strokeLinejoin="round"
         className="h-8 w-8"
       >
-        <path d="M3 21h18" />
-        <path d="M5 21V7l8-4v18" />
-        <path d="M19 21V11l-6-4" />
-        <path d="M9 9v.01" />
-        <path d="M9 12v.01" />
-        <path d="M9 15v.01" />
-        <path d="M9 18v.01" />
+        <path d="M19 17V5a2 2 0 0 0-2-2H4" />
+        <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" />
+      </svg>
+    ),
+  },
+  {
+    title: "Employment Law",
+    slug: "employment-law",
+    description:
+      "Wrongful dismissal, salary claims, retrenchment, restrictive covenants, and MOM compliance — for employees and employers alike.",
+    icon: (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="h-8 w-8"
+      >
+        <rect width="20" height="14" x="2" y="6" rx="2" />
+        <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+      </svg>
+    ),
+  },
+  {
+    title: "Civil & Commercial Litigation",
+    slug: "civil-litigation",
+    description:
+      "Contract disputes, debt recovery, shareholder conflicts, defamation, and negligence claims — resolved by negotiation, mediation, or trial.",
+    icon: (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="h-8 w-8"
+      >
+        <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+        <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+        <path d="M7 21h10" />
+        <path d="M12 3v18" />
+        <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" />
       </svg>
     ),
   },
@@ -39,7 +89,7 @@ const practiceAreas = [
     title: "Family Law",
     slug: "family-law",
     description:
-      "Compassionate guidance through divorce, child custody, asset division, and adoption proceedings in Singapore.",
+      "Divorce, child custody, division of matrimonial assets, maintenance, and personal protection orders — with discretion and care.",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -59,7 +109,7 @@ const practiceAreas = [
     title: "Criminal Defence",
     slug: "criminal-defence",
     description:
-      "Vigorous defence representation across all criminal matters — from investigations and bail applications to trial advocacy.",
+      "From arrest and police investigations to bail, trial, mitigation, and appeal — vigorous defence at every stage of proceedings.",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -71,17 +121,15 @@ const practiceAreas = [
         strokeLinejoin="round"
         className="h-8 w-8"
       >
-        <path d="M12 2L2 7l10 5 10-5-10-5z" />
-        <path d="M2 17l10 5 10-5" />
-        <path d="M2 12l10 5 10-5" />
+        <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
       </svg>
     ),
   },
   {
-    title: "Property Law",
-    slug: "property-law",
+    title: "Workplace Safety & Health",
+    slug: "workplace-safety-health",
     description:
-      "End-to-end conveyancing, tenancy agreements, property disputes, and real estate advisory for individuals and developers.",
+      "WSH Act compliance, MOM investigations, stop-work orders, and defence of WSH prosecutions after workplace accidents.",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -93,8 +141,10 @@ const practiceAreas = [
         strokeLinejoin="round"
         className="h-8 w-8"
       >
-        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-        <polyline points="9 22 9 12 15 12 15 22" />
+        <path d="M2 18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1Z" />
+        <path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5" />
+        <path d="M4 15v-3a6 6 0 0 1 6-6" />
+        <path d="M14 6a6 6 0 0 1 6 6v3" />
       </svg>
     ),
   },
@@ -104,7 +154,7 @@ const valueProps = [
   {
     title: "Experienced Team",
     description:
-      "Our lawyers bring decades of combined experience across Singapore's legal landscape, with proven expertise in both courtroom advocacy and corporate advisory.",
+      "Our lawyers bring decades of combined experience across Singapore's courts and tribunals, with proven expertise in both courtroom advocacy and practical advisory work.",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -167,48 +217,54 @@ const valueProps = [
 const testimonials = [
   {
     quote:
-      "MySG Lawyer guided us through a complex cross-border acquisition with remarkable precision. Their corporate team understood the regulatory nuances and delivered results ahead of schedule. I would not hesitate to recommend them.",
-    name: "David Tan",
-    role: "Managing Director, Apex Holdings Pte Ltd",
+      "After my father passed away, I had no idea where to start with his estate. MySG Lawyer obtained the Grant of Probate quickly, handled every bank and property transfer, and kept my siblings and me informed throughout. They made a difficult time so much easier.",
+    name: "Marcus Chen",
+    role: "Client — Probate & Estate Administration",
   },
   {
     quote:
       "Going through a divorce was the hardest time of my life, but my lawyer at MySG Lawyer made the process as smooth as possible. They were empathetic, responsive, and fought for a fair outcome for me and my children.",
-    name: "Sarah Lim",
+    name: "Priya Nair",
     role: "Client — Family Law",
   },
 ];
 
-const blogPosts = [
+const homeFaqs = [
   {
-    title: "Understanding Singapore's New Employment Act Amendments",
-    excerpt:
-      "Key changes every employer and employee should know about the latest updates to Singapore's employment legislation.",
-    date: "12 Mar 2026",
-    slug: "understanding-singapore-employment-act-amendments",
-    category: "Corporate Law",
+    question: "How much does it cost to hire a lawyer in Singapore?",
+    answer:
+      "Legal fees in Singapore vary with the type and complexity of the matter. Simple matters such as an uncontested probate application or a simplified divorce are often quoted as fixed fees, while litigation and criminal defence are usually billed by stage or hourly. We provide a clear fee estimate at your first consultation before you commit to anything.",
   },
   {
-    title: "A Guide to HDB Resale Procedures in 2026",
-    excerpt:
-      "Step-by-step breakdown of the legal process for buying or selling an HDB resale flat, including timelines and costs.",
-    date: "5 Mar 2026",
-    slug: "guide-to-hdb-resale-procedures-2026",
-    category: "Property Law",
+    question: "What areas of law does MySG Lawyer handle?",
+    answer:
+      "We focus on six practice areas: probate and estate administration, employment law, civil and commercial litigation, family law, criminal defence, and workplace safety and health (WSH) advisory and defence. This focus lets us offer deep, current expertise in each area.",
   },
   {
-    title: "What to Expect During a Divorce in Singapore",
-    excerpt:
-      "From filing to final judgement — an overview of the divorce process, grounds, and key considerations under Singapore law.",
-    date: "24 Feb 2026",
-    slug: "what-to-expect-during-divorce-singapore",
-    category: "Family Law",
+    question: "How quickly can I see a lawyer for an urgent matter?",
+    answer:
+      "For urgent matters — an arrest, a police or MOM investigation, a stop-work order, or an injunction — contact us immediately and we will arrange a same-day or next-day consultation wherever possible. For non-urgent matters, we typically schedule consultations within a few working days.",
+  },
+  {
+    question: "Do you offer a first consultation?",
+    answer:
+      "Yes. We offer an initial consultation where we assess your situation, explain your options and likely outcomes, and give you a transparent estimate of costs. You decide how to proceed with no obligation.",
   },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const blogPosts = getBlogPosts().slice(0, 3);
+
   return (
     <>
+      {/* FAQ structured data for answer engines */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqJsonLd(homeFaqs)),
+        }}
+      />
+
       {/* ───────────────────────── Hero ───────────────────────── */}
       <section className="relative overflow-hidden bg-navy-900 text-white">
         {/* Decorative background elements */}
@@ -228,9 +284,11 @@ export default function HomePage() {
               <span className="text-gold-400">in Singapore</span>
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-navy-200 sm:text-xl">
-              With decades of experience across corporate, family, criminal, and
-              property law, our dedicated team of lawyers delivers results-driven
-              counsel tailored to your needs.
+              We help individuals and businesses with probate &amp; estate
+              administration, employment law, civil &amp; commercial
+              litigation, family law, criminal defence, and workplace safety
+              &amp; health — delivering results-driven counsel tailored to your
+              needs.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <Link
@@ -276,12 +334,12 @@ export default function HomePage() {
               Our Practice Areas
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-navy-600">
-              We provide comprehensive legal services across the areas that
+              Six focused areas of practice covering the legal issues that
               matter most to individuals and businesses in Singapore.
             </p>
           </div>
 
-          <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {practiceAreas.map((area) => (
               <Link
                 key={area.slug}
@@ -402,8 +460,44 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ──────────────────── Latest Insights ─────────────────── */}
+      {/* ──────────────── Common Legal Questions ──────────────── */}
       <section className="bg-white py-20 sm:py-28">
+        <div className="mx-auto max-w-4xl px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-sm font-semibold uppercase tracking-widest text-gold-600">
+              Answers Up Front
+            </p>
+            <h2 className="mt-3 font-[family-name:var(--font-heading)] text-3xl font-bold tracking-tight text-navy-800 sm:text-4xl">
+              Common Legal Questions
+            </h2>
+            <p className="mt-4 text-lg leading-relaxed text-navy-600">
+              Straight answers to the questions we hear most often.
+            </p>
+          </div>
+
+          <div className="mt-12 space-y-4">
+            {homeFaqs.map((faq) => (
+              <details
+                key={faq.question}
+                className="group rounded-xl border border-navy-100 bg-white shadow-sm"
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between px-6 py-5 text-lg font-semibold text-navy-900">
+                  <span>{faq.question}</span>
+                  <span className="ml-4 flex-shrink-0 text-2xl text-gold-600 transition-transform group-open:rotate-45">
+                    +
+                  </span>
+                </summary>
+                <div className="px-6 pb-5 leading-relaxed text-navy-600">
+                  {faq.answer}
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ──────────────────── Latest Insights ─────────────────── */}
+      <section className="bg-navy-50 py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
             <div>
@@ -453,7 +547,13 @@ export default function HomePage() {
                     <span className="rounded-full bg-gold-50 px-3 py-1 font-medium text-gold-700">
                       {post.category}
                     </span>
-                    <time className="text-navy-400">{post.date}</time>
+                    <time dateTime={post.date} className="text-navy-400">
+                      {new Date(post.date).toLocaleDateString("en-SG", {
+                        year: "numeric",
+                        month: "short",
+                        day: "numeric",
+                      })}
+                    </time>
                   </div>
                   <h3 className="mt-3 font-[family-name:var(--font-heading)] text-lg font-semibold leading-snug text-navy-800 transition-colors group-hover:text-gold-600">
                     {post.title}

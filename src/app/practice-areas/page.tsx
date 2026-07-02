@@ -5,15 +5,25 @@ import Link from "next/link";
 export const metadata = createMetadata({
   title: "Practice Areas",
   description:
-    "Explore our comprehensive legal services including corporate law, family law, criminal defence, and property law in Singapore.",
+    "Singapore legal services in probate & estate administration, employment law, civil & commercial litigation, family law, criminal defence, and workplace safety & health (WSH).",
   path: "/practice-areas",
+  keywords: [
+    "probate lawyer Singapore",
+    "employment lawyer Singapore",
+    "litigation lawyer Singapore",
+    "family lawyer Singapore",
+    "criminal defence lawyer Singapore",
+    "WSH lawyer Singapore",
+  ],
 });
 
 const iconMap: Record<string, string> = {
-  building: "\u{1F3E2}",
+  scroll: "\u{1F4DC}",
+  briefcase: "\u{1F4BC}",
+  scale: "\u{2696}\u{FE0F}",
   heart: "\u{2764}\u{FE0F}",
   shield: "\u{1F6E1}\u{FE0F}",
-  home: "\u{1F3E0}",
+  hardhat: "\u{1F477}",
 };
 
 export default function PracticeAreasPage() {

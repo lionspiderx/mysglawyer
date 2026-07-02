@@ -1,8 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { compileMDX } from "next-mdx-remote/rsc";
-import { createMetadata, breadcrumbJsonLd } from "@/lib/metadata";
-import { getBlogPost, getBlogPosts } from "@/lib/content";
+import {
+  createMetadata,
+  breadcrumbJsonLd,
+  blogPostingJsonLd,
+} from "@/lib/metadata";
+import { getBlogPost, getBlogPosts, getTeamMember } from "@/lib/content";
 import type { Metadata } from "next";
 
 type Params = Promise<{ slug: string }>;
@@ -32,6 +36,8 @@ export async function generateMetadata({
     title: post.title,
     description: post.excerpt,
     path: `/blog/${slug}`,
+    keywords: post.tags,
+    type: "article",
   });
 }
 
@@ -52,6 +58,9 @@ export default async function BlogPostPage({
     options: { parseFrontmatter: false },
   });
 
+  const author = getTeamMember(post.author);
+  const authorName = author?.name ?? post.author;
+
   const breadcrumbs = breadcrumbJsonLd([
     { name: "Home", url: "/" },
     { name: "Blog", url: "/blog" },
@@ -63,6 +72,12 @@ export default async function BlogPostPage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(blogPostingJsonLd(post, authorName)),
+        }}
       />
 
       <article className="py-16 md:py-24">
@@ -109,7 +124,16 @@ export default async function BlogPostPage({
 
             <p className="text-navy-500">
               By{" "}
-              <span className="font-medium text-navy-700">{post.author}</span>
+              {author ? (
+                <Link
+                  href={`/team/${author.slug}`}
+                  className="font-medium text-navy-700 hover:text-gold-700 transition-colors"
+                >
+                  {authorName}
+                </Link>
+              ) : (
+                <span className="font-medium text-navy-700">{authorName}</span>
+              )}
             </p>
 
             {post.tags.length > 0 && (

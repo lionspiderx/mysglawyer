@@ -1,10 +1,18 @@
 import Link from "next/link";
 
 const practiceAreas = [
-  { href: "/practice-areas/corporate-law", label: "Corporate Law" },
+  { href: "/practice-areas/probate", label: "Probate & Estate Administration" },
+  { href: "/practice-areas/employment-law", label: "Employment Law" },
+  {
+    href: "/practice-areas/civil-litigation",
+    label: "Civil & Commercial Litigation",
+  },
   { href: "/practice-areas/family-law", label: "Family Law" },
   { href: "/practice-areas/criminal-defence", label: "Criminal Defence" },
-  { href: "/practice-areas/property-law", label: "Property Law" },
+  {
+    href: "/practice-areas/workplace-safety-health",
+    label: "Workplace Safety & Health",
+  },
 ];
 
 const quickLinks = [

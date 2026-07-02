@@ -81,8 +81,9 @@ export default function AboutPage() {
                 <p>
                   Today, our team of experienced lawyers continues to uphold
                   that founding vision, delivering results-driven legal services
-                  across corporate law, family law, criminal defence, and
-                  property law.
+                  across probate &amp; estate administration, employment law,
+                  civil &amp; commercial litigation, family law, criminal
+                  defence, and workplace safety &amp; health.
                 </p>
               </div>
             </div>

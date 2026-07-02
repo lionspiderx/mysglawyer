@@ -4,7 +4,7 @@ import { ContactForm } from "@/components/ContactForm";
 export const metadata = createMetadata({
   title: "Contact Us",
   description:
-    "Get in touch with MySG Lawyer. Contact our Singapore law firm for expert legal advice in corporate law, family law, criminal defence, and property law.",
+    "Get in touch with MySG Lawyer. Contact our Singapore law firm for advice on probate, employment law, litigation, family law, criminal defence, and workplace safety & health.",
   path: "/contact",
 });
 
